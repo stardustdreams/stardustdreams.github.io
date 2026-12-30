@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="assets/favicon.png"/>
   <link rel="stylesheet" href="css/style.css"/>
   <style>
-.docs-layout{display:grid;grid-template-columns:240px 1fr;gap:3rem;max-width:var(--nc-max);margin:0 auto;padding:calc(var(--nc-nav)+1.5rem) var(--nc-px) var(--nc-py);align-items:start}
-.nc-sb{position:sticky;top:calc(var(--nc-nav)+1rem);background:var(--nc-card);border:1px solid var(--nc-bd);border-radius:var(--nc-r2);padding:1.3rem}
+.docs-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:3rem;max-width:var(--nc-max);margin:0 auto;padding:calc(var(--nc-nav) + 1.5rem) var(--nc-px) var(--nc-py);align-items:start}
+.nc-sb{position:sticky;top:calc(var(--nc-nav) + 1rem);background:var(--nc-card);border:1px solid var(--nc-bd);border-radius:var(--nc-r2);padding:1.3rem}
 .sb-title{font-family:var(--nc-fm);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--nc-gold);border-bottom:1px solid var(--nc-bd);padding-bottom:.7rem;margin-bottom:.9rem}
 .sb-search{width:100%;background:var(--nc-bg);border:1px solid var(--nc-bd);border-radius:var(--nc-r1);padding:.48rem .75rem;font-size:.78rem;color:var(--nc-tx);outline:none;margin-bottom:1.1rem;transition:border-color var(--nc-t)}
 .sb-search:focus{border-color:var(--nc-bd2)}
@@ -22,8 +22,9 @@
 .doc-main h3{font-size:1.15rem;margin:1.85rem 0 .6rem;color:var(--nc-gold2)}
 .doc-main p{color:var(--nc-tx2);margin-bottom:.85rem}
 .doc-main ul,.doc-main ol{color:var(--nc-tx2);padding-left:1.35rem;margin-bottom:.85rem}
+.doc-main ul{list-style:disc}.doc-main ol{list-style:decimal}
 .doc-main li{font-size:.9rem;margin-bottom:.28rem;line-height:1.8}
-.doc-sec{margin-bottom:3.5rem;padding-bottom:3.5rem;border-bottom:1px solid var(--nc-bd);scroll-margin-top:calc(var(--nc-nav)+1rem)}
+.doc-sec{margin-bottom:3.5rem;padding-bottom:3.5rem;border-bottom:1px solid var(--nc-bd);scroll-margin-top:calc(var(--nc-nav) + 1rem)}
 .doc-sec:last-child{border-bottom:none}
 /* tables */
 .cmd-t{width:100%;border-collapse:collapse;margin:.85rem 0 1.3rem;font-size:.83rem}
@@ -35,14 +36,7 @@
 .tp{font-family:var(--nc-fm);font-size:.77rem;color:#6ec9c5}
 .req{font-family:var(--nc-fm);font-size:.63rem;color:#e08080}
 .opt{font-family:var(--nc-fm);font-size:.63rem;color:var(--nc-tx3)}
-/* code */
-.nc-code-block{background:rgba(0,0,0,.5);border:1px solid var(--nc-bd);border-radius:var(--nc-r2);overflow:hidden;margin:.85rem 0 1.3rem}
-.nc-code-bar{display:flex;justify-content:space-between;align-items:center;padding:.52rem .85rem;background:rgba(0,0,0,.3);border-bottom:1px solid var(--nc-bd)}
-.nc-code-lang{font-family:var(--nc-fm);font-size:.63rem;color:var(--nc-gold);letter-spacing:.1em}
-.nc-code-cp{font-family:var(--nc-fm);font-size:.6rem;color:var(--nc-tx3);background:none;border:1px solid var(--nc-bd);padding:.16rem .52rem;border-radius:3px;cursor:pointer;transition:all var(--nc-t)}
-.nc-code-cp:hover{color:var(--nc-tx);border-color:var(--nc-bd2)}
-pre{padding:1.05rem;overflow-x:auto;font-family:var(--nc-fm);font-size:.79rem;line-height:1.72;color:var(--nc-tx);margin:0}
-.kw{color:#c792ea}.str{color:#c3e88d}.cm{color:var(--nc-tx3);font-style:italic}.fn{color:#82aaff}.nm{color:var(--nc-gold2)}.nu{color:#f78c6c}
+.doc-main code{font-family:var(--nc-fm);font-size:.85em;color:var(--nc-gold2)}
 /* tip */
 .tip{display:flex;gap:.85rem;border-radius:var(--nc-r2);padding:1.05rem 1.35rem;margin:1.2rem 0}
 .t-tip{background:rgba(58,140,136,.07);border:1px solid rgba(58,140,136,.22)}
@@ -52,7 +46,7 @@ pre{padding:1.05rem;overflow-x:auto;font-family:var(--nc-fm);font-size:.79rem;li
 .tip p{color:var(--nc-tx2);font-size:.83rem;margin:0}
 /* doc image placeholder */
 .doc-img{margin:1.2rem 0}
-@media(max-width:860px){.docs-layout{grid-template-columns:1fr;padding-top:calc(var(--nc-nav)+1rem)}.nc-sb{position:static}}
+@media(max-width:860px){.cmd-t th,.cmd-t td{padding:.55rem .45rem}.tn{white-space:normal;overflow-wrap:anywhere}.docs-layout{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--nc-nav) + 1rem)}.nc-sb{position:static}}
   </style>
 </head>
 <body>
@@ -81,23 +75,26 @@ pre{padding:1.05rem;overflow-x:auto;font-family:var(--nc-fm);font-size:.79rem;li
       <a class="sb-a" href="#first">最初のプロジェクト</a>
     </div>
     <div class="sb-grp"><div class="sb-gl">エディタ</div>
-      <a class="sb-a" href="#editor">エディタ概要</a>
-      <a class="sb-a" href="#scenario">シナリオエディタ</a>
+      <a class="sb-a" href="#editor">エディタの使い方</a>
+      <a class="sb-a" href="#scenario">シーンを作る</a>
+      <a class="sb-a" href="#preview">プレビュー</a>
       <a class="sb-a" href="#flowchart">フローチャート</a>
-      <a class="sb-a" href="#resources">リソース管理</a>
+      <a class="sb-a" href="#resources">リソース</a>
     </div>
-    <div class="sb-grp"><div class="sb-gl">コマンドリファレンス</div>
-      <a class="sb-a" href="#cmd-text">テキスト・台詞</a>
+    <div class="sb-grp"><div class="sb-gl">コマンド</div>
+      <a class="sb-a" href="#cmd-text">テキスト</a>
       <a class="sb-a" href="#cmd-bg">背景・演出</a>
       <a class="sb-a" href="#cmd-chara">キャラクター</a>
       <a class="sb-a" href="#cmd-audio">BGM・SE</a>
       <a class="sb-a" href="#cmd-choice">選択肢・分岐</a>
       <a class="sb-a" href="#cmd-var">変数・フラグ</a>
-      <a class="sb-a" href="#cmd-sys">システム</a>
+      <a class="sb-a" href="#cmd-act">アクション・探索</a>
     </div>
-    <div class="sb-grp"><div class="sb-gl">その他</div>
+    <div class="sb-grp"><div class="sb-gl">仕上げ</div>
+      <a class="sb-a" href="#design">見た目を変える</a>
       <a class="sb-a" href="#export">エクスポート</a>
-      <a class="sb-a" href="#roadmap">ロードマップ</a>
+      <a class="sb-a" href="#faq">困ったとき</a>
+      <a class="sb-a" href="#roadmap">対応状況</a>
     </div>
   </aside>
 
@@ -106,198 +103,229 @@ pre{padding:1.05rem;overflow-x:auto;font-family:var(--nc-fm);font-size:.79rem;li
 
     <div class="doc-sec" id="start">
       <h2>🚀 クイックスタート</h2>
-      <p>NovelCraftを使って最初のノベルゲームを作るまでの流れを説明します。5分もかかりません。</p>
-      <div class="tip t-note"><span class="tip-ico">💡</span><p><strong>プログラミング知識は不要です。</strong>すべての操作はGUIで行えます。</p></div>
+      <p>NovelCraftで最初のノベルゲームを作るまでの流れを説明します。</p>
+      <div class="tip t-note"><span class="tip-ico">💡</span><p><strong>プログラミングの知識は不要です。</strong>コマンドを並べて、画面で設定するだけで作れます。</p></div>
 
       <h3 id="install">インストール</h3>
       <ol>
-        <li><a href="download.html">ダウンロードページ</a>から使用OSのファイルをダウンロード</li>
-        <li><strong>Windows:</strong> <code>NovelCraft-Setup-0.9.2.exe</code> を実行してインストーラーの指示に従う</li>
-        <li><strong>macOS:</strong> <code>NovelCraft-0.9.2.dmg</code> を開き、アプリケーションフォルダにドラッグ</li>
-        <li>NovelCraftを起動するとホーム画面が表示されます</li>
+        <li><a href="download.html">ダウンロードページ</a>から、Windows版をダウンロードします</li>
+        <li><strong>インストーラー版:</strong> 実行して、画面の案内に沿って進めます。新しい版が出るとアプリの中でお知らせします</li>
+        <li><strong>ポータブル版:</strong> インストールせずに、そのまま起動できます</li>
+        <li>起動すると、ホーム画面が表示されます</li>
       </ol>
-      <!-- スクショ：ホーム画面 -->
-      <div class="doc-img">
-        <img class="nc-img" src="assets/screenshots/home-screen.png" alt="起動直後のホーム画面" loading="lazy" />
-      </div>
+      <div class="tip t-warn"><span class="tip-ico">⚠️</span><p>発行元の署名がないため、WindowsのSmartScreenが警告を出すことがあります。その場合は「詳細情報」→「実行」を選んでください。</p></div>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/home-screen.png" alt="起動直後のホーム画面" loading="lazy" /></div>
 
       <h3 id="first">最初のプロジェクト</h3>
       <ol>
-        <li>ホーム画面の「新規プロジェクト」をクリック</li>
-        <li>プロジェクト名とゲームタイプを選択</li>
-        <li>保存先フォルダを選んで「作成」をクリック</li>
-        <li>メインエディタが開くので「シーン1」をダブルクリックして編集開始</li>
+        <li>ホーム画面の「新規プロジェクト」をクリックします</li>
+        <li>ゲームタイプ（標準ノベル / テキスト重視 / アクション要素）を選びます</li>
+        <li>テンプレートを選びます（省略できます）</li>
+        <li>プロジェクト名を入れ、内容を確かめて「作成する」をクリックし、保存する場所を選びます</li>
+        <li>左の一覧からシーンを選び、下の「コマンド」からコマンドをクリックして追加します</li>
+        <li>右上の「▶ プレビュー」で、選んだシーンから再生できます</li>
       </ol>
+      <div class="tip t-tip"><span class="tip-ico">🎓</span><p>まず触ってみたいときは、ホーム画面の「サンプルプロジェクト」か、エディタ上部の「チュートリアル」がおすすめです。</p></div>
     </div>
 
     <div class="doc-sec" id="editor">
-      <h2>🖥️ エディタ概要</h2>
-      <p>NovelCraftのエディタは5つのパネルで構成されています。</p>
-      <!-- スクショ：エディタ全体（パネル解説付き） -->
-      <div class="doc-img">
-        <img class="nc-img" src="assets/screenshots/editor-full.png" alt="エディタ全体（5パネル）" loading="lazy" />
-      </div>
+      <h2>🖥️ エディタの使い方</h2>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/editor-full.png" alt="エディタ全体" loading="lazy" /></div>
       <table class="cmd-t">
-        <tr><th>パネル名</th><th>場所</th><th>役割</th></tr>
-        <tr><td class="tn">シナリオツリー</td><td>左側</td><td>チャプター・シーンの階層管理</td></tr>
-        <tr><td class="tn">シナリオエディタ</td><td>中央上</td><td>テキスト・コマンドの入力・編集</td></tr>
-        <tr><td class="tn">プレビュー</td><td>右側</td><td>リアルタイムプレビュー表示</td></tr>
-        <tr><td class="tn">リソースマネージャ</td><td>左下</td><td>画像・音楽・動画の管理</td></tr>
-        <tr><td class="tn">プロパティパネル</td><td>右下</td><td>選択中コマンドの詳細設定</td></tr>
+        <tr><th>場所</th><th>名前</th><th>役割</th></tr>
+        <tr><td class="tn">左</td><td>シナリオ</td><td>チャプターとシーンの一覧。「＋」で追加、ダブルクリックで名前を変更</td></tr>
+        <tr><td class="tn">中央</td><td>コマンド</td><td>選んだシーンのコマンドを、上から順に実行します</td></tr>
+        <tr><td class="tn">右</td><td>パネル</td><td>プロパティ（コマンドの設定）やキャラ差分を、別ウィンドウで開きます</td></tr>
+        <tr><td class="tn">下</td><td>タブ</td><td>コマンド / キャラクター / 変数 / リソース / フロー の切り替え</td></tr>
+        <tr><td class="tn">上</td><td>メニュー</td><td>保存、プレビュー、エクスポート、設定など</td></tr>
       </table>
 
-      <h3 id="scenario">シナリオエディタ</h3>
-      <p>コマンドブロックをドラッグ＆ドロップで配置・並び替えできます。</p>
-      <!-- スクショ：シナリオエディタ -->
-      <div class="doc-img">
-        <img class="nc-img" src="assets/screenshots/scenario-editor.png" alt="コマンドブロックが並んだシナリオエディタ" loading="lazy" />
-      </div>
+      <h3 id="scenario">シーンを作る</h3>
+      <p>コマンドは、左端の「⠿」をドラッグするか、↑↓ボタンで並べ替えられます。右の「プロパティ」を開いてからコマンドを選ぶと、内容を設定できます。変更したら「適用」を押してください。</p>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/scenario-editor.png" alt="コマンドが並んだシーン" loading="lazy" /></div>
+      <div class="doc-img"><img class="nc-img" style="max-width:380px" src="assets/screenshots/property-panel.png" alt="選択肢のプロパティ" loading="lazy" /></div>
+      <table class="cmd-t">
+        <tr><th>キー</th><th>動作</th></tr>
+        <tr><td class="tn">Ctrl + S</td><td>保存</td></tr>
+        <tr><td class="tn">Ctrl + Z</td><td>元に戻す</td></tr>
+        <tr><td class="tn">Ctrl + Y</td><td>やり直し</td></tr>
+      </table>
 
-      <h3 id="flowchart">フローチャートビュー</h3>
-      <p>上部の「フローチャート」タブでシーンの分岐構造をノード形式で確認・編集できます。</p>
-      <!-- スクショ：フローチャート -->
-      <div class="doc-img">
-        <img class="nc-img" src="assets/screenshots/flowchart.png" alt="フローチャートビュー" loading="lazy" />
-      </div>
+      <h3 id="preview">プレビュー</h3>
+      <p>プレビューは、書き出したゲームと同じ仕組みで動きます。文字の速さや画面サイズの切り替え、セーブとロードも試せます。「🐛 デバッグ」では、変数の値の確認と、指定したコマンドでの一時停止ができます。</p>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/preview.png" alt="プレビューの画面" loading="lazy" /></div>
 
-      <h3 id="resources">リソース管理</h3>
-      <p>対応フォーマット:</p>
-      <ul>
-        <li><strong>画像:</strong> PNG, JPG（背景・立ち絵・スチル）</li>
-        <li><strong>音声:</strong> MP3, OGG（BGM・SE・ボイス）</li>
-        <li><strong>動画:</strong> MP4, WebM（OP/ED・ムービー）</li>
-      </ul>
+      <h3 id="flowchart">フローチャート</h3>
+      <p>下の「フロー」タブで、シーンのつながりを図で確認できます。選択肢・ジャンプ・条件分岐のほか、タイマーやマップなどからの移動も表示されます。選択肢とジャンプの矢印は、クリックすると行き先を変えられます。</p>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/flowchart.png" alt="フローチャート" loading="lazy" /></div>
+
+      <h3 id="resources">リソース</h3>
+      <p>下の「リソース」タブで追加したファイルは、プロジェクトのフォルダにコピーされます。</p>
+      <table class="cmd-t">
+        <tr><th>種類</th><th>使える形式</th></tr>
+        <tr><td class="tn">背景・スチル</td><td>PNG, JPG</td></tr>
+        <tr><td class="tn">キャラクター</td><td>PNG, GIF</td></tr>
+        <tr><td class="tn">BGM・SE・ボイス</td><td>MP3, OGG, WAV</td></tr>
+        <tr><td class="tn">動画</td><td>MP4, WebM</td></tr>
+      </table>
     </div>
 
     <div class="doc-sec" id="cmd-text">
-      <h2>💬 テキスト・台詞</h2>
-      <h3>text — テキスト表示</h3>
-      <p>キャラクターの台詞やナレーションを表示します。最も基本的なコマンドです。</p>
+      <h2>💬 テキスト</h2>
       <table class="cmd-t">
-        <tr><th>パラメータ</th><th>型</th><th>説明</th></tr>
-        <tr><td class="tn">name</td><td class="tp">string</td><td>キャラクター名（省略でナレーション）<span class="opt"> optional</span></td></tr>
-        <tr><td class="tn">text</td><td class="tp">string</td><td>表示するテキスト <span class="req">required</span></td></tr>
-        <tr><td class="tn">speed</td><td class="tp">number</td><td>文字表示速度 0〜100（デフォルト: 50）<span class="opt"> optional</span></td></tr>
-        <tr><td class="tn">voice</td><td class="tp">string</td><td>ボイスファイル名 <span class="opt">optional</span></td></tr>
-        <tr><td class="tn">window</td><td class="tp">string</td><td>normal / full / transparent <span class="opt">optional</span></td></tr>
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">テキスト表示</td><td>セリフやナレーションを表示</td><td>キャラクター名（空欄ならナレーション）、セリフ、ボイス、自動送り</td></tr>
+        <tr><td class="tn">テキストスタイル</td><td>これ以降の文字の見た目を変更</td><td>色、太字、斜体、元に戻す</td></tr>
+        <tr><td class="tn">地の文</td><td>名前欄のない文章を表示</td><td>文章、斜体、ボイス</td></tr>
+        <tr><td class="tn">章タイトル</td><td>章の題名を画面に大きく表示</td><td>題名、サブタイトル、表示時間、位置</td></tr>
+        <tr><td class="tn">シーン題名</td><td>場面転換の短い題名を表示</td><td>題名、表示時間、位置</td></tr>
+        <tr><td class="tn">NVLモード切替</td><td>画面いっぱいに文章を積み上げる表示に切り替え</td><td>オン/オフ、改ページ</td></tr>
       </table>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="cm">// キャラクターの台詞</span>
-<span class="fn">text</span>(<span class="nm">name</span>: <span class="str">"明日葉"</span>, <span class="nm">text</span>: <span class="str">"あなたも…ここに来るんですね"</span>)
 
-<span class="cm">// ナレーション</span>
-<span class="fn">text</span>(<span class="nm">text</span>: <span class="str">"夕暮れに染まった屋上で、彼女は一人佇んでいた。"</span>)</pre>
-      </div>
+      <h3>文章に書ける記法</h3>
+      <table class="cmd-t">
+        <tr><th>書き方</th><th>意味</th></tr>
+        <tr><td class="tn">{変数名}</td><td>その変数の値に置き換わります。例：<code>{PLAYER_NAME}さん、おはよう</code></td></tr>
+        <tr><td class="tn">[[単語]]</td><td>「ワードボタン」の文章で、その単語をボタンにします</td></tr>
+      </table>
     </div>
 
     <div class="doc-sec" id="cmd-bg">
       <h2>🖼️ 背景・演出</h2>
-      <h3>background — 背景変更</h3>
       <table class="cmd-t">
-        <tr><th>パラメータ</th><th>型</th><th>説明</th></tr>
-        <tr><td class="tn">image</td><td class="tp">string</td><td>背景画像ファイル名 <span class="req">required</span></td></tr>
-        <tr><td class="tn">transition</td><td class="tp">string</td><td>fade / crossfade / wipe / instant <span class="opt">optional</span></td></tr>
-        <tr><td class="tn">duration</td><td class="tp">number</td><td>トランジション時間(ms) <span class="opt">optional</span></td></tr>
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">背景変更</td><td>背景画像を切り替え</td><td>背景画像、フェード時間</td></tr>
+        <tr><td class="tn">スチル表示 / 非表示</td><td>イベントCGを全画面に表示し、ギャラリーで解放</td><td>スチル画像</td></tr>
+        <tr><td class="tn">エフェクト</td><td>画面やキャラの演出</td><td>フェードイン/アウト、フラッシュ、画面の揺れ、キャラのスライドなど</td></tr>
+        <tr><td class="tn">動画再生</td><td>オープニングなどの動画を再生</td><td>動画ファイル、ループ、スキップできるか</td></tr>
+        <tr><td class="tn">ウェイト</td><td>指定した時間だけ待つ</td><td>待機時間（秒）</td></tr>
+        <tr><td class="tn">エンディング</td><td>エンディングの文字を出してタイトルへ戻る</td><td>文字、演出、色、表示時間</td></tr>
       </table>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="fn">background</span>(<span class="nm">image</span>: <span class="str">"bg_classroom.png"</span>, <span class="nm">transition</span>: <span class="str">"fade"</span>, <span class="nm">duration</span>: <span class="nu">800</span>)
-<span class="fn">effect</span>(<span class="nm">type</span>: <span class="str">"shake"</span>, <span class="nm">intensity</span>: <span class="nu">5</span>, <span class="nm">duration</span>: <span class="nu">600</span>)</pre>
-      </div>
+      <div class="tip t-note"><span class="tip-ico">💡</span><p>フェードアウトのあとは、フェードインを置くまで画面が暗いままになります。</p></div>
     </div>
 
     <div class="doc-sec" id="cmd-chara">
       <h2>👤 キャラクター</h2>
-      <h3>showChara / moveChara / hideChara</h3>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="fn">showChara</span>(<span class="nm">id</span>: <span class="str">"asaba"</span>, <span class="nm">expression</span>: <span class="str">"surprised"</span>, <span class="nm">position</span>: <span class="str">"right"</span>, <span class="nm">fade</span>: <span class="nu">300</span>)
-<span class="fn">moveChara</span>(<span class="nm">id</span>: <span class="str">"asaba"</span>, <span class="nm">to</span>: <span class="str">"center"</span>, <span class="nm">duration</span>: <span class="nu">600</span>)
-<span class="fn">hideChara</span>(<span class="nm">id</span>: <span class="str">"all"</span>, <span class="nm">fade</span>: <span class="nu">500</span>)</pre>
-      </div>
+      <p>先に下の「キャラクター」タブで登録します。土台の画像に、目・口・服などのパーツを重ねて表情を作れます。1枚絵の立ち絵も使えます。</p>
+      <table class="cmd-t">
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">キャラ表示</td><td>立ち絵を表示</td><td>キャラクター、パーツ、位置（左・中央・右と微調整）、大きさ、左右反転</td></tr>
+        <tr><td class="tn">キャラ非表示</td><td>立ち絵を消す</td><td>キャラクター、フェードアウト</td></tr>
+        <tr><td class="tn">パーツ切替</td><td>表示中のキャラの表情や服を変更</td><td>キャラクター、変えるパーツ</td></tr>
+        <tr><td class="tn">パーツリセット</td><td>パーツを最初の状態に戻す</td><td>キャラクター</td></tr>
+        <tr><td class="tn">キャラアニメ</td><td>キャラを動かす</td><td>揺れ、ジャンプ、バウンス、うなずき、フラッシュなど</td></tr>
+      </table>
     </div>
 
     <div class="doc-sec" id="cmd-audio">
       <h2>🎵 BGM・SE・ボイス</h2>
       <table class="cmd-t">
-        <tr><th>コマンド</th><th>主なパラメータ</th><th>説明</th></tr>
-        <tr><td class="tn">playBGM</td><td class="tp">file, loop, volume, fadeIn</td><td>BGMを再生（デフォルトでループ）</td></tr>
-        <tr><td class="tn">stopBGM</td><td class="tp">fadeOut</td><td>BGMをフェードアウトして停止</td></tr>
-        <tr><td class="tn">playSE</td><td class="tp">file, volume</td><td>効果音を再生</td></tr>
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">BGM再生</td><td>BGMを流す</td><td>ファイル、音量、ループ</td></tr>
+        <tr><td class="tn">BGM停止</td><td>BGMを止める</td><td>フェード時間</td></tr>
+        <tr><td class="tn">SE再生</td><td>効果音を鳴らす</td><td>ファイル、音量</td></tr>
+        <tr><td class="tn">ボイスオーバー</td><td>文章を変えずに音声だけ再生</td><td>ファイル、音量</td></tr>
       </table>
     </div>
 
     <div class="doc-sec" id="cmd-choice">
       <h2>🔀 選択肢・分岐</h2>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="fn">choice</span>([
-  { <span class="nm">label</span>: <span class="str">"「ええ、よくここで考えごとを」"</span>, <span class="nm">jump</span>: <span class="str">"route_a"</span> },
-  { <span class="nm">label</span>: <span class="str">"「あなたこそ、何を見ているの？」"</span>, <span class="nm">jump</span>: <span class="str">"route_b"</span> },
-  { <span class="nm">label</span>: <span class="str">"「…何でもない」"</span>, <span class="nm">jump</span>: <span class="str">"route_c"</span> }
-])</pre>
-      </div>
-      <h3>if / else / endif</h3>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="kw">if</span> (<span class="nm">love_point</span> >= <span class="nu">80</span>)   <span class="fn">jump</span>(<span class="str">"good_ending"</span>)
-<span class="kw">else if</span> (<span class="nm">love_point</span> >= <span class="nu">40</span>) <span class="fn">jump</span>(<span class="str">"normal_ending"</span>)
-<span class="kw">else</span>                      <span class="fn">jump</span>(<span class="str">"bad_ending"</span>)
-<span class="kw">endif</span></pre>
-      </div>
+      <table class="cmd-t">
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">選択肢</td><td>プレイヤーに選ばせる</td><td>文字、ジャンプ先（なしなら続きへ）、変数の変更、表示する条件</td></tr>
+        <tr><td class="tn">条件分岐</td><td>変数の値で行き先を変える</td><td>変数、条件、真のとき・偽のときのジャンプ先</td></tr>
+        <tr><td class="tn">シーンジャンプ</td><td>別のシーンへ進む</td><td>ジャンプ先</td></tr>
+      </table>
+
+      <h3>例：好感度でルートを分ける</h3>
+      <ol>
+        <li>「変数」タブで、数値の変数 <code>LOVE</code> を作ります</li>
+        <li>選択肢の「選んだら変数を変える」で、<code>LOVE</code> に 1 を足します</li>
+        <li>分かれ道に「条件分岐」を置き、<code>LOVE</code> が 3 以上なら専用のシーンへ進むように設定します</li>
+      </ol>
     </div>
 
     <div class="doc-sec" id="cmd-var">
       <h2>📊 変数・フラグ</h2>
-      <div class="nc-code-block">
-        <div class="nc-code-bar"><span class="nc-code-lang">例</span><button class="nc-code-cp" onclick="copyCode(this)">コピー</button></div>
-        <pre><span class="fn">setVar</span>(<span class="nm">name</span>: <span class="str">"love_point"</span>, <span class="nm">value</span>: <span class="nu">0</span>)
-<span class="fn">setVar</span>(<span class="nm">name</span>: <span class="str">"love_point"</span>, <span class="nm">value</span>: <span class="nu">10</span>, <span class="nm">op</span>: <span class="str">"add"</span>)
-<span class="fn">setVar</span>(<span class="nm">name</span>: <span class="str">"flag_met"</span>,   <span class="nm">value</span>: <span class="kw">true</span>)</pre>
-      </div>
+      <p>下の「変数」タブで作ります。</p>
+      <table class="cmd-t">
+        <tr><th>型</th><th>使いみち</th></tr>
+        <tr><td class="tn">true / false</td><td>フラグ（会ったことがある、鍵を持っている など）</td></tr>
+        <tr><td class="tn">数値</td><td>好感度、スコア など</td></tr>
+        <tr><td class="tn">文字列</td><td>プレイヤーの名前 など</td></tr>
+      </table>
+      <table class="cmd-t">
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">変数操作</td><td>変数の値を変える</td><td>変数、操作（代入・足す・引く・反転）、値</td></tr>
+        <tr><td class="tn">名前入力</td><td>プレイヤーが入力した文字を変数に入れる</td><td>文字列の変数、案内の文、最初の文字、最大文字数</td></tr>
+      </table>
+      <p>「周回しても値を引き継ぐ」を付けた変数は、最初から始めても値が残ります。2周目だけの選択肢やルートに使えます。</p>
     </div>
 
-    <div class="doc-sec" id="cmd-sys">
-      <h2>⚙️ システムコマンド</h2>
+    <div class="doc-sec" id="cmd-act">
+      <h2>🕹️ アクション・探索</h2>
       <table class="cmd-t">
-        <tr><th>コマンド</th><th>パラメータ</th><th>説明</th></tr>
-        <tr><td class="tn">wait</td><td class="tp">ms: number</td><td>指定ミリ秒待機</td></tr>
-        <tr><td class="tn">jump</td><td class="tp">label: string</td><td>指定ラベルにジャンプ</td></tr>
-        <tr><td class="tn">label</td><td class="tp">name: string</td><td>ジャンプ先ラベルを定義</td></tr>
-        <tr><td class="tn">save</td><td class="tp">—</td><td>セーブ画面を開く</td></tr>
-        <tr><td class="tn">load</td><td class="tp">—</td><td>ロード画面を開く</td></tr>
-        <tr><td class="tn">end</td><td class="tp">—</td><td>シナリオ終了</td></tr>
+        <tr><th>コマンド</th><th>できること</th><th>主な設定</th></tr>
+        <tr><td class="tn">ワードボタン</td><td>文中の単語をボタンにして、押すとシーンへ移動</td><td>文章、単語ごとのジャンプ先と色、制限時間</td></tr>
+        <tr><td class="tn">クイックイベント</td><td>制限時間内にキーを押せたかで分岐</td><td>案内の文、キー、時間、成功・失敗の行き先</td></tr>
+        <tr><td class="tn">タイマー開始 / 停止</td><td>残り時間を表示</td><td>秒数、時間切れの動作（次へ・シーンへ移動・ゲームオーバー）</td></tr>
+        <tr><td class="tn">マップ表示</td><td>場所を選んで移動する探索マップ</td><td>作成したマップ</td></tr>
+        <tr><td class="tn">アイテム入手</td><td>所持品に加える</td><td>登録したアイテム</td></tr>
+        <tr><td class="tn">議論パート開始</td><td>流れる発言に証拠品を突きつける</td><td>作成した議論</td></tr>
       </table>
+      <p>マップ・アイテム・議論は、先に「エクスポート」メニューの「マップ（探索）管理」「所持品管理」「議論パート管理」で作ります。議論では、制限時間と、間違えられる回数（発言力）も設定できます。</p>
+    </div>
+
+    <div class="doc-sec" id="design">
+      <h2>🎨 見た目を変える</h2>
+      <p>どちらも「エクスポート」メニューから開きます。</p>
+
+      <h3>UIレイアウト編集</h3>
+      <p>「🎯 配置」タブでは、タイマー・選択肢・歯車メニュー・反論ボタンなどを見本の上でドラッグして置けます。大きさ・フォント・色も変えられ、設定しない項目は標準のままです。ほかのタブで、テキストボックスやボタンの色、画像を使った飾り枠も設定できます。</p>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/ui-parts.png" alt="部品の配置" loading="lazy" /></div>
+
+      <h3>タイトル画面編集</h3>
+      <p>タイトルの文字やロゴ、背景、ボタンの並びと位置、フォントを設定できます。</p>
+      <div class="tip t-note"><span class="tip-ico">🔤</span><p>exe版のゲームでは、ゴシック体・明朝体・等幅フォント以外は、遊ぶ人のPCに入っていないと標準の文字で表示されます。</p></div>
     </div>
 
     <div class="doc-sec" id="export">
       <h2>📦 エクスポート</h2>
-      <p>メニューバーの「Export」からゲームを書き出せます。</p>
+      <p>「エクスポート」メニューの「📦 エクスポート...」から書き出します。ゲームの名前・バージョン・画面サイズを決め、出力先のフォルダを選んでください。</p>
       <table class="cmd-t">
-        <tr><th>形式</th><th>出力物</th><th>配布方法</th></tr>
-        <tr><td class="tn">Windows EXE</td><td>配布フォルダ一式</td><td>ZIPで圧縮して配布</td></tr>
-        <tr><td class="tn">macOS App</td><td>.app バンドル</td><td>.dmg化して配布</td></tr>
-        <tr><td class="tn">HTML5 Web</td><td>html フォルダ</td><td>Webサーバーにアップロード</td></tr>
+        <tr><th>形式</th><th>できるもの</th><th>配り方</th></tr>
+        <tr><td class="tn">HTML5（Web版）</td><td>フォルダ（index.html と素材）</td><td>itch.ioや自分のWebサイトに置く。スマートフォンのブラウザでも遊べます</td></tr>
+        <tr><td class="tn">Windows</td><td>実行ファイルの入ったフォルダ</td><td>フォルダごとZIPにして配布</td></tr>
       </table>
-      <!-- スクショ：エクスポートダイアログ -->
-      <div class="doc-img">
-        <img class="nc-img" src="assets/screenshots/export-dialog.png" alt="エクスポートダイアログ" loading="lazy" />
-      </div>
+      <p>macOS版とLinux版のゲームは、そのOSの上でNovelCraftを動かして書き出す必要があります。NovelCraftの配布は、現在Windows版のみです。</p>
+      <div class="doc-img"><img class="nc-img" src="assets/screenshots/export-dialog.png" alt="エクスポートの画面" loading="lazy" /></div>
+      <p>作ったゲームは商用でも利用でき、ロイヤリティはかかりません。詳しくは<a href="terms.html">利用規約</a>をご覧ください。</p>
+    </div>
+
+    <div class="doc-sec" id="faq">
+      <h2>❓ 困ったとき</h2>
+      <table class="cmd-t">
+        <tr><th>こんなとき</th><th>確認すること</th></tr>
+        <tr><td class="tn">コマンドの変更が反映されない</td><td>プロパティの「適用」を押したか確かめてください</td></tr>
+        <tr><td class="tn">AIアシストが使えない</td><td>設定の「AI連携」でサービスを選び、APIキーを入れてください。料金は各サービスの規定によります</td></tr>
+        <tr><td class="tn">以前プレビューで作ったセーブがない</td><td>v0.6.0で保存場所が変わったため、それより前の版のプレビューのセーブは引き継がれません</td></tr>
+        <tr><td class="tn">書き出したゲームが古いまま</td><td>NovelCraftを更新しても、書き出し済みのゲームは変わりません。もう一度書き出してください</td></tr>
+      </table>
+      <p>アプリの中の「ヘルプ」にも、コマンドごとの説明があります。解決しないときは <a href="https://discord.gg/GdbaVRAEqJ" target="_blank" rel="noopener">Discord</a> でご相談ください。</p>
     </div>
 
     <div class="doc-sec" id="roadmap">
-      <h2>🗺️ ロードマップ</h2>
+      <h2>🗺️ 対応状況</h2>
       <table class="cmd-t">
-        <tr><th>機能</th><th>状態</th><th>バージョン目標</th></tr>
-        <tr><td>基本テキスト・背景・キャラクター</td><td><span class="nc-badge nc-b-green">✓ 実装済み</span></td><td>v0.9.x</td></tr>
-        <tr><td>セーブ/ロード・バックログ</td><td><span class="nc-badge nc-b-green">✓ 実装済み</span></td><td>v0.9.x</td></tr>
-        <tr><td>HTML5エクスポート</td><td><span class="nc-badge nc-b-green">✓ 実装済み</span></td><td>v0.9.x</td></tr>
-        <tr><td>AIアシスト機能</td><td><span class="nc-badge nc-b-gold">🔨 開発中</span></td><td>v1.0</td></tr>
-        <tr><td>プラグインシステム</td><td><span class="nc-badge nc-b-gold">🔨 開発中</span></td><td>v1.0</td></tr>
-        <tr><td>Android APK出力</td><td><span class="nc-badge nc-b-blue">📅 予定</span></td><td>v1.1</td></tr>
-        <tr><td>共同編集機能</td><td><span class="nc-badge nc-b-blue">📅 予定</span></td><td>v1.2+</td></tr>
+        <tr><th>機能</th><th>状態</th></tr>
+        <tr><td class="tn">セーブ/ロード・バックログ・オート・スキップ</td><td><span class="nc-badge nc-b-green">✓ 対応済み</span></td></tr>
+        <tr><td class="tn">HTML5 / Windows への書き出し</td><td><span class="nc-badge nc-b-green">✓ 対応済み</span></td></tr>
+        <tr><td class="tn">AIアシスト（OpenAI、Anthropic、Gemini、Ollama など）</td><td><span class="nc-badge nc-b-green">✓ 対応済み</span></td></tr>
+        <tr><td class="tn">プラグイン</td><td><span class="nc-badge nc-b-green">✓ 対応済み</span></td></tr>
+        <tr><td class="tn">macOS版のNovelCraft</td><td><span class="nc-badge nc-b-gold">🔨 準備中</span></td></tr>
+        <tr><td class="tn">Android（APK）への書き出し</td><td><span class="nc-badge nc-b-blue">📅 予定（時期未定）</span></td></tr>
       </table>
+      <p>これまでの変更は<a href="download.html#changelog">更新履歴</a>にあります。</p>
     </div>
 
   </main>
