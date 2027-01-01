@@ -32,14 +32,12 @@
         width: 100%;
         max-width: var(--nc-max);
         margin: 0 auto;
-        padding: calc(var(--nc-nav)+clamp(4rem, 9vw, 8rem)) var(--nc-px)
+        padding: calc(var(--nc-nav) + clamp(4rem, 9vw, 8rem)) var(--nc-px)
           clamp(4rem, 8vw, 7rem);
       }
       .hero-logo {
-        width: 88px;
-        height: 88px;
-        border-radius: 20px;
-        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+        width: min(440px, 86vw);
+        height: auto;
         margin-bottom: 1.6rem;
         opacity: 0;
         animation: ncFu 0.8s 0s forwards;
@@ -404,7 +402,7 @@
     <div class="nc-noise"></div>
     <nav class="nav">
       <a href="index.html" class="nav-logo"
-        ><img src="assets/favicon.png" alt="NovelCraft" />NovelCraft<span
+        ><img src="assets/logo.svg" alt="NovelCraft"/><span
           class="nav-ver"
           >Beta</span
         ></a
@@ -425,7 +423,7 @@
     <section class="hero">
       <canvas id="nc-cv"></canvas>
       <div class="hero-in">
-        <img src="assets/favicon.png" alt="NovelCraft" class="hero-logo" />
+        <img src="assets/logo.svg" alt="NovelCraft" class="hero-logo" />
         <div class="hero-tag">
           <div class="hero-tag-line"></div>
           <span>Novel Game Engine — 完全無料・商用利用可</span>
@@ -710,7 +708,7 @@
       <div class="nc-ft-in">
         <div class="nc-ft-grid">
           <div>
-            <div class="nc-ft-logo">NovelCraft</div>
+            <div class="nc-ft-logo"><img src="assets/logo.svg" alt="NovelCraft"/></div>
             <p class="nc-ft-tag">
               プログラミング不要のノベルゲームエンジン。あなたの物語を世界へ届けよう。
             </p>

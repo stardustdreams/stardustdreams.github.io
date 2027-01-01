@@ -108,10 +108,7 @@ code{font-family:var(--nc-fm);font-size:.82em;background:var(--nc-gp);color:var(
   color:var(--nc-gold2);letter-spacing:.08em;
   display:flex;align-items:center;gap:.55rem;
 }
-.nav-logo img{
-  height:30px;width:30px;border-radius:8px;
-  box-shadow:0 2px 10px rgba(0,0,0,.5);
-}
+.nav-logo img{height:34px;width:auto;display:block}
 .nav-logo .nav-ver{
   font-size:.6rem;font-family:var(--nc-fb);
   color:var(--nc-tx2);letter-spacing:.15em;text-transform:uppercase;
@@ -269,6 +266,7 @@ code{font-family:var(--nc-fm);font-size:.82em;background:var(--nc-gp);color:var(
   margin-bottom:2rem;
 }
 .nc-ft-logo{font-family:var(--nc-fd);font-size:1.6rem;color:var(--nc-gold2);margin-bottom:.6rem}
+.nc-ft-logo img{height:38px;width:auto;display:block}
 .nc-ft-tag{font-size:.84rem;color:var(--nc-tx2);line-height:1.75;max-width:260px}
 .nc-ft-col h5{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--nc-gold);font-family:var(--nc-fm);margin-bottom:.9rem;font-weight:400}
 .nc-ft-col ul{display:flex;flex-direction:column;gap:.5rem}
